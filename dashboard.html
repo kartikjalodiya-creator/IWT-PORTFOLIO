@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio App — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-page">
+  <!-- Mobile backdrop when sidebar drawer is open -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <span class="brand-mark">PortfolioSpace</span>
+        <button id="closeSidebarBtn" class="btn btn-ghost btn-sm mobile-only" type="button" aria-label="Close menu">
+          ✕
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-section="home">Home</button>
+        <button class="nav-item" type="button" data-section="about">About Us</button>
+        <button class="nav-item" type="button" data-section="user-info">User Info</button>
+        <button class="nav-item" type="button" data-section="friends">Friends</button>
+        <button class="nav-item" type="button" data-section="resume">Resume</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="nav-item nav-logout" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="btn btn-ghost btn-sm mobile-only" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+            ☰ Menu
+          </button>
+          <div class="topbar-user">
+            <span class="muted-text">Signed in as</span>
+            <strong id="topbarUserName">User</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <time id="liveDateTime" class="live-clock" aria-live="off"></time>
+          <button id="themeToggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle dark or light mode">
+            Dark Mode
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- HOME SECTION -->
+        <section id="section-home" class="page-section">
+          <div class="section-header">
+            <h1>Welcome, <span id="homeGreetingName">User</span></h1>
+            <p class="muted-text">
+              A clean, static personal portfolio workspace built with HTML, CSS, and JavaScript.
+            </p>
+          </div>
+
+          <div class="card intro-card">
+            <h2>Introduction</h2>
+            <p>
+              Hi! I am a web developer focused on building fast, accessible, and responsive web applications
+              using core web standards. Explore my skills, featured projects, and interactive resume below.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+              <span class="skill-badge">HTML5 &amp; Semantic Markup</span>
+              <span class="skill-badge">CSS3 / Flexbox / Grid</span>
+              <span class="skill-badge">JavaScript (ES6+)</span>
+              <span class="skill-badge">Web Crypto API</span>
+              <span class="skill-badge">IndexedDB &amp; LocalStorage</span>
+              <span class="skill-badge">Responsive UI Design</span>
+            </div>
+          </div>
+
+          <div class="section-subheader">
+            <h2>Featured Projects</h2>
+          </div>
+
+          <div class="projects-grid">
+            <article class="card project-card">
+              <span class="project-tag">Web App</span>
+              <h3>Static Portfolio Workspace</h3>
+              <p class="muted-text">
+                A zero-dependency portfolio dashboard with client-side authentication, theme switching, and IndexedDB storage.
+              </p>
+            </article>
+
+            <article class="card project-card">
+              <span class="project-tag">Browser Storage</span>
+              <h3>Offline PDF Resume Manager</h3>
+              <p class="muted-text">
+                Upload, preview, replace, and download PDF documents directly in the browser without a backend server.
+              </p>
+            </article>
+
+            <article class="card project-card">
+              <span class="project-tag">UI System</span>
+              <h3>Responsive Design Tokens</h3>
+              <p class="muted-text">
+                Light and dark mode theming powered by CSS custom properties and accessible keyboard navigation.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ABOUT US SECTION -->
+        <section id="section-about" class="page-section hidden">
+          <div class="section-header">
+            <h1>About Us</h1>
+            <p class="muted-text">Get to know me and what I'm working on.</p>
+          </div>
+
+          <div class="card about-card">
+            <h2>Who I Am</h2>
+            <p>
+              Hi, I'm Kartik Jalodiye, a student with a keen interest in web
+              development. I enjoy building clean, responsive and user-friendly websites
+              using HTML, CSS and JavaScript, and turning simple ideas into working
+              projects.
+            </p>
+            <p>
+              My goal is to keep improving my skills through hands-on practice
+              and real projects. PortfolioSpace is one of them, with user accounts, profile
+              editing, a friends list and resume upload, all built without any framework or
+              server.
+            </p>
+
+            <h3>What I Do</h3>
+            <ul>
+              <li>Responsive web design</li>
+              <li>Front-end development with HTML, CSS and JavaScript</li>
+              <li>Simple and interactive user interfaces</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- USER INFO SECTION -->
+        <section id="section-user-info" class="page-section hidden">
+          <div class="section-header">
+            <h1>User Info</h1>
+            <p class="muted-text">View and manage your personal profile details.</p>
+          </div>
+
+          <div id="profileMessage" class="alert hidden" role="alert"></div>
+
+          <!-- Profile View Mode -->
+          <div id="profileViewCard" class="card">
+            <div class="profile-card-header">
+              <h2>Profile Details</h2>
+              <button id="editProfileBtn" class="btn btn-primary btn-sm" type="button">Edit Profile</button>
+            </div>
+
+            <dl class="info-list">
+              <div class="info-row">
+                <dt>User ID</dt>
+                <dd id="infoUserId">—</dd>
+              </div>
+              <div class="info-row">
+                <dt>Full Name</dt>
+                <dd id="infoUserName">—</dd>
+              </div>
+              <div class="info-row">
+                <dt>Email</dt>
+                <dd id="infoUserEmail">—</dd>
+              </div>
+              <div class="info-row">
+                <dt>Account Created</dt>
+                <dd id="infoUserCreated">—</dd>
+              </div>
+              <div class="info-row">
+                <dt>Location</dt>
+                <dd id="infoUserLocation">Not added</dd>
+              </div>
+              <div class="info-row">
+                <dt>Age</dt>
+                <dd id="infoUserAge">Not added</dd>
+              </div>
+              <div class="info-row">
+                <dt>Course</dt>
+                <dd id="infoUserCourse">Not added</dd>
+              </div>
+              <div class="info-row">
+                <dt>College</dt>
+                <dd id="infoUserCollege">Not added</dd>
+              </div>
+              <div class="info-row">
+                <dt>Year / Semester</dt>
+                <dd id="infoUserYear">Not added</dd>
+              </div>
+              <div class="info-row info-row-stack">
+                <dt>Short Bio</dt>
+                <dd id="infoUserBio">Not added</dd>
+              </div>
+              <div class="info-row info-row-stack">
+                <dt>Skills</dt>
+                <dd id="infoUserSkills">Not added</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Profile Edit Mode -->
+          <div id="profileEditCard" class="card hidden">
+            <div class="profile-card-header">
+              <h2>Edit Profile</h2>
+            </div>
+
+            <form id="editProfileForm" class="stack-form" novalidate>
+              <div class="two-col-grid">
+                <div class="form-group">
+                  <label>User ID (Read-only)</label>
+                  <input id="editReadOnlyId" type="text" readonly disabled />
+                </div>
+                <div class="form-group">
+                  <label>Account Created (Read-only)</label>
+                  <input id="editReadOnlyCreated" type="text" readonly disabled />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Email (Read-only)</label>
+                <input id="editReadOnlyEmail" type="email" readonly disabled />
+              </div>
+
+              <div class="two-col-grid">
+                <div class="form-group">
+                  <label for="editProfileName">Full Name *</label>
+                  <input id="editProfileName" type="text" placeholder="3-50 letters and single spaces" required />
+                  <p id="editProfileNameError" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="editProfileAge">Age</label>
+                  <input id="editProfileAge" type="number" min="13" max="100" step="1" placeholder="13-100" />
+                  <p id="editProfileAgeError" class="field-error hidden" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="two-col-grid">
+                <div class="form-group">
+                  <label for="editProfileLocation">Location</label>
+                  <input id="editProfileLocation" type="text" maxlength="80" placeholder="City, Country" />
+                  <p id="editProfileLocationError" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="editProfileCourse">Course</label>
+                  <input id="editProfileCourse" type="text" maxlength="80" placeholder="e.g. B.Tech CSE" />
+                  <p id="editProfileCourseError" class="field-error hidden" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="two-col-grid">
+                <div class="form-group">
+                  <label for="editProfileCollege">College</label>
+                  <input id="editProfileCollege" type="text" maxlength="80" placeholder="Your college or university" />
+                  <p id="editProfileCollegeError" class="field-error hidden" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="editProfileYear">Year / Semester</label>
+                  <select id="editProfileYear">
+                    <option value="">Select year / semester</option>
+                    <option value="1st Year / Sem 1">1st Year / Sem 1</option>
+                    <option value="1st Year / Sem 2">1st Year / Sem 2</option>
+                    <option value="2nd Year / Sem 3">2nd Year / Sem 3</option>
+                    <option value="2nd Year / Sem 4">2nd Year / Sem 4</option>
+                    <option value="3rd Year / Sem 5">3rd Year / Sem 5</option>
+                    <option value="3rd Year / Sem 6">3rd Year / Sem 6</option>
+                    <option value="4th Year / Sem 7">4th Year / Sem 7</option>
+                    <option value="4th Year / Sem 8">4th Year / Sem 8</option>
+                    <option value="Graduate / Other">Graduate / Other</option>
+                  </select>
+                  <p id="editProfileYearError" class="field-error hidden" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="editProfileBio">Short Bio</label>
+                  <span id="bioCharCounter" class="muted-text small-note">0 / 250</span>
+                </div>
+                <textarea id="editProfileBio" rows="3" maxlength="250" placeholder="Tell others a little about yourself (max 250 characters)..."></textarea>
+                <p id="editProfileBioError" class="field-error hidden" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="editSkillInput">Skills (max 15 skills, 30 chars each)</label>
+                <div class="skill-input-row">
+                  <input id="editSkillInput" type="text" maxlength="30" placeholder="Type a skill and press Enter or Add" />
+                  <button id="addSkillBtn" class="btn btn-secondary" type="button">Add</button>
+                </div>
+                <p id="editSkillError" class="field-error hidden" role="alert"></p>
+                <div id="editSkillsList" class="skills-grid skill-tags-editable"></div>
+              </div>
+
+              <div class="profile-edit-actions">
+                <button id="saveProfileBtn" class="btn btn-primary" type="submit">Save</button>
+                <button id="cancelEditProfileBtn" class="btn btn-ghost" type="button">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- FRIENDS SECTION -->
+        <section id="section-friends" class="page-section hidden">
+          <div class="section-header">
+            <h1>Friends</h1>
+            <p class="muted-text">Connect with other accounts registered in this browser.</p>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <h2>Add a Friend</h2>
+              <div id="friendsMessage" class="alert hidden" role="alert"></div>
+              <form id="addFriendForm" class="stack-form" novalidate>
+                <div class="form-group">
+                  <label for="friendSelect">Select Registered User</label>
+                  <select id="friendSelect">
+                    <option value="">-- Choose a user --</option>
+                  </select>
+                </div>
+                <button id="addFriendBtn" class="btn btn-primary" type="submit">Add Friend</button>
+              </form>
+              <p id="noAvailableUsersHint" class="muted-text small-note hidden">
+                No other registered accounts are available to add yet. Create another account in this browser to test adding friends.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2>Your Friends (<span id="friendsCount">0</span>)</h2>
+              <ul id="friendsList" class="entity-list"></ul>
+              <p id="emptyFriendsState" class="muted-text">You have not added any friends yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESUME SECTION -->
+        <section id="section-resume" class="page-section hidden">
+          <div class="section-header">
+            <h1>Resume</h1>
+            <p class="muted-text">Upload your PDF resume (max 5 MB) and collect star ratings and feedback.</p>
+          </div>
+
+          <div class="card">
+            <div class="resume-toolbar">
+              <div>
+                <h2>Resume PDF</h2>
+                <p id="resumeFileMeta" class="muted-text small-note">No resume uploaded yet.</p>
+              </div>
+              <div class="resume-actions">
+                <input id="resumeFileInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+                <button id="uploadResumeBtn" class="btn btn-primary" type="button">Upload PDF</button>
+                <button id="downloadResumeBtn" class="btn btn-secondary hidden" type="button">Download</button>
+                <button id="deleteResumeBtn" class="btn btn-danger hidden" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div id="resumeMessage" class="alert hidden" role="alert"></div>
+
+            <div id="resumePreviewWrapper" class="resume-preview hidden">
+              <iframe id="resumePreviewFrame" title="Resume PDF Preview"></iframe>
+            </div>
+          </div>
+
+          <!-- Star Ratings & Comments -->
+          <div class="two-col-grid resume-reviews-grid">
+            <div class="card">
+              <h2>Leave a Rating &amp; Comment</h2>
+              <div id="reviewMessage" class="alert hidden" role="alert"></div>
+              <form id="reviewForm" class="stack-form" novalidate>
+                <div class="form-group">
+                  <label>Star Rating</label>
+                  <div id="starRatingInput" class="star-picker" role="radiogroup" aria-label="Star rating">
+                    <button type="button" class="star-btn" data-rating="1" aria-label="1 star">★</button>
+                    <button type="button" class="star-btn" data-rating="2" aria-label="2 stars">★</button>
+                    <button type="button" class="star-btn" data-rating="3" aria-label="3 stars">★</button>
+                    <button type="button" class="star-btn" data-rating="4" aria-label="4 stars">★</button>
+                    <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">★</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reviewComment">Comment</label>
+                  <textarea id="reviewComment" rows="3" placeholder="Share feedback on the resume..." required></textarea>
+                </div>
+
+                <button class="btn btn-primary" type="submit">Post Review</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="reviews-header">
+                <h2>Reviews (<span id="reviewsCount">0</span>)</h2>
+                <span id="averageRating" class="rating-summary">No ratings yet</span>
+              </div>
+              <ul id="reviewsList" class="entity-list"></ul>
+              <p id="emptyReviewsState" class="muted-text">No reviews yet. Be the first to leave feedback!</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- auth.js provides shared storage, session guard, and theme helpers -->
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio App — Sign In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-topbar">
+    <span class="brand-mark">PortfolioSpace</span>
+    <button id="themeToggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle dark or light mode">
+      Dark Mode
+    </button>
+  </div>
+
+  <main class="auth-container">
+    <section class="card auth-card" aria-labelledby="authHeading">
+      <div class="auth-header">
+        <h1 id="authHeading">Welcome Back</h1>
+        <p class="muted-text" id="authSubheading">Sign in to access your portfolio dashboard.</p>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="tabs" role="tablist" aria-label="Authentication mode">
+        <button id="loginTab" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="loginForm">
+          Login
+        </button>
+        <button id="registerTab" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="registerForm">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Status / Success / General Error Banner -->
+      <div id="authMessage" class="alert hidden" role="alert"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          <p id="loginEmailError" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-with-toggle">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-password-btn" data-target="loginPassword" aria-label="Show password">
+              Show
+            </button>
+          </div>
+          <p id="loginPasswordError" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <button id="loginSubmitBtn" class="btn btn-primary btn-block" type="submit">Sign In</button>
+      </form>
+
+      <!-- Create Account Form -->
+      <form id="registerForm" class="auth-form hidden" novalidate>
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input id="regName" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required />
+          <p id="regNameError" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input id="regEmail" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required />
+          <p id="regEmailSuggestion" class="field-suggestion hidden"></p>
+          <p id="regEmailError" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <div class="input-with-toggle">
+            <input id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="8-64 characters" required />
+            <button type="button" class="toggle-password-btn" data-target="regPassword" aria-label="Show password">
+              Show
+            </button>
+          </div>
+          <ul id="passwordChecklist" class="password-checklist" aria-live="polite">
+            <li data-rule="length">8–64 characters</li>
+            <li data-rule="upper">At least 1 uppercase letter</li>
+            <li data-rule="lower">At least 1 lowercase letter</li>
+            <li data-rule="number">At least 1 number</li>
+            <li data-rule="special">At least 1 special character</li>
+            <li data-rule="nospace">No spaces</li>
+          </ul>
+          <p id="regPasswordError" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="regConfirmPassword">Confirm Password</label>
+          <div class="input-with-toggle">
+            <input id="regConfirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required />
+            <button type="button" class="toggle-password-btn" data-target="regConfirmPassword" aria-label="Show confirm password">
+              Show
+            </button>
+          </div>
+          <p id="regConfirmError" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <button id="registerSubmitBtn" class="btn btn-primary btn-block" type="submit">Create Account</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>
